@@ -1,0 +1,54 @@
+[
+  {
+    "name": "T1 - live search",
+    "method": "GET",
+    "url": "{{base}}/api/students.php?q=ma",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "T2 - report",
+    "method": "GET",
+    "url": "{{base}}/api/report.php",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "T3 - staff-only report",
+    "method": "GET",
+    "url": "{{base}}/api/report.php"
+  },
+  {
+    "name": "T4 - list Dzongkhags",
+    "method": "GET",
+    "url": "{{base}}/api/dzongkhag.php",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "T5 - list Gewogs",
+    "method": "GET",
+    "url": "{{base}}/api/gewog.php?dzongkhag_id={{dzongkhag_id}}",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "T6 - list Villages",
+    "method": "GET",
+    "url": "{{base}}/api/village.php?gewog_id={{gewog_id}}",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "status - public health check",
+    "method": "GET",
+    "url": "{{base}}/api/status.php"
+  },
+  {
+    "name": "invalid Gewog ID - expects 400",
+    "method": "GET",
+    "url": "{{base}}/api/gewog.php?dzongkhag_id=abc",
+    "headers": ["Cookie: PHPSESSID={{staff_session_id}}"]
+  },
+  {
+    "name": "student cannot access report - expects 403",
+    "method": "GET",
+    "url": "{{base}}/api/report.php",
+    "headers": ["Cookie: PHPSESSID={{student_session_id}}"]
+  }
+]
